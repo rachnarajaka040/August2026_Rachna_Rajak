@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #terraform
 
 terraform {
@@ -157,11 +158,35 @@ kind: Deployment
 metadata:
   name: backend
   namespace: pathnex
+=======
+dockerfile
+
+from:Nodejs
+workdir:app/c/db
+copy: text.js/sddk/ssd/
+["cmd",]
+expose: 3000
+
+
+#gcp/terrfaorm file/paython file /kubernetes file /deployemnt file
+
+#deployemnt file,ingress file/kubernetes/ansiable/terraform file
+
+hpa,
+
+
+apiversion:apps/v1
+kind: deploymnet
+
+metadata:
+   name: carburn-backend
+>>>>>>> d0c6ff9 (done my file)
 
 spec:
   replicas: 2
 
   selector:
+<<<<<<< HEAD
     matchLabels:
       app: backend
 
@@ -336,3 +361,22 @@ spec:
         }
     }
 }
+=======
+   matchlabels:
+      app: carburn-backend
+
+   template:
+    metadata:
+       labels:
+       app: carbunr-backend
+
+    spec:
+      containers:
+       - name: carburn-backend
+         image: carburn-backend:latest
+
+         ports:
+            - containerPort: 8081   
+          
+   
+>>>>>>> d0c6ff9 (done my file)

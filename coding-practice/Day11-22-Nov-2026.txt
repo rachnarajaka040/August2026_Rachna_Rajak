@@ -1,0 +1,22 @@
+stages:
+ - build
+ - deploy
+
+
+  build_application:
+       stage: build
+       script:
+         - npm run build
+       artifact:
+              paths: 
+                 - build/
+        expire_in: 1 hour      
+   deploy_application:
+         stage: deploy
+         needs:
+           -  job: build_application
+              artifacts: true
+         script:
+         - echo "it is successfully deploy" 
+         - ls -la build/     
+   
