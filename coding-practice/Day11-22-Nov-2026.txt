@@ -1,22 +1,77 @@
+//gitlab
+
 stages:
  - build
+ - test
  - deploy
 
 
   build_application:
        stage: build
        script:
+         - npm ci
          - npm run build
-       artifact:
-              paths: 
-                 - build/
-        expire_in: 1 hour      
+
+   test_application:
+       stage: test
+       script:
+        - npm run test    
+           
    deploy_application:
          stage: deploy
-         needs:
-           -  job: build_application
-              artifacts: true
+          rules:
+         - if: $CI_COMMIT_BRANCHES == "main"
          script:
          - echo "it is successfully deploy" 
-         - ls -la build/     
+            
    
+
+//terraform
+variable "aws_instance" {
+   description = "this is ami id"
+   type        = string
+   default     = "ami-xxxx"
+}
+
+
+provider "aws" {
+   region = "ap-south-1"
+}
+
+resource "aws_instance" "carburn_frontend_server" {
+   ami           = var.aws_instance
+   instance_type = t3.micro
+   
+   tags = {
+      Name = carburn-frontend-server
+   }
+}
+
+
+output "aws_pubilc_ip" {
+   value = aws_instance.carburn_frontend_server.public_ip
+}
+
+
+
+terraform state list
+terraform refresh
+terraform plan
+terraform apply
+
+
+
+#docker file
+
+FROM node:20 As build
+WORKDIR /app
+COPY    package*.json ./
+RUN     npm i
+
+COPY  . .
+RUN   npm run build
+
+FROM  nginx:alpine
+COPY  --from=build
+EXPOSE 80
+CMD  ["nginx","-g","deamon off;"]  
